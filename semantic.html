@@ -1,82 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semantic</title>
-
+    <title>Judul Scroll Harga 1 Detik</title>
     <style>
-        header {
-            background-color: gray;
-            padding: 30px;
-            text-align: center;
-            font-size: 35px;
-            color: white;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        article {
-            padding: 20px;
-            width: 100%;
-            background-color: #f1f1f1;
-        }
-        footer {
-            background-color: grey;
-            padding: 10px;
-            text-align: center;
-            color: white;
-        }
-
-        nav {
-            background-color: yellow;
-            padding: 10px;
-        }
-
-        nav ul {
-            list-style-type: none;
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: transparent;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
             overflow: hidden;
         }
 
-        nav li {
-            float: left;
+        /* Wadah pembatas tinggi 1 baris teks (50px) */
+        .window-teks {
+            height: 50px;
+            overflow: hidden;
+            position: relative;
         }
 
-        nav li a {
-            display: block;
-            text-align: center;
-            padding: 16px;
-            text-decoration: none;
+        /* Total durasi 4 detik (4 bagian x masing-masing 1 detik) */
+        .daftar-berjalan {
+            display: flex;
+            flex-direction: column;
+            animation: scrollAtasKeBawah 4s infinite ease-in-out;
         }
 
-        nav li a:hover {
-            background-color: orange;
+        .baris {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            white-space: nowrap;
+            color: #ffffff;
         }
 
+        .judul {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .harga-teks {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        /* Lingkaran bulat putih polos untuk angka 11 / 22 */
+        .bulat {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        /* Pembagian waktu: Masing-masing tampil selama 1 detik */
+        @keyframes scrollAtasKeBawah {
+            /* 1. Tampil 1 detik: BYONE TEKEN (Judul) */
+            0%, 18% {
+                transform: translateY(-400%);
+            }
+            /* 2. Scroll & tampil 1 detik: 11 7K • 22 15K (Harga) */
+            25%, 43% {
+                transform: translateY(-300%);
+            }
+            /* 3. Scroll & tampil 1 detik: BYONE PEPENG (Judul) */
+            50%, 68% {
+                transform: translateY(-200%);
+            }
+            /* 4. Scroll & tampil 1 detik: 11 10K • 22 20K (Harga) */
+            75%, 93% {
+                transform: translateY(-100%);
+            }
+            /* 5. Scroll mulus kembali ke BYONE TEKEN */
+            100% {
+                transform: translateY(0%);
+            }
+        }
     </style>
-    
 </head>
 <body>
-    <header>
-        <h1>Judul Halaman</h1>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="">Beranda</a></li>
-            <li><a href="">Artikel</a></li>
-            <li><a href="">Kontak Kami</a></li>
-        </ul>
-    </nav>
-    <section>
-        <article>
-            <h1>Belajar HTML</h1>
-            <p>Isi Belajar HTML</p>
-        </article>
-        <article>
-            <h1>Belajar CSS</h1>
-            <p>Isi Belajar CSS</p>
-        </article>
-    </section>
-    <footer>
-        <p>Powered by Programmer Zaman Now <time datetime="2023">2023</time> </p>
-    </footer>
+
+    <div class="window-teks">
+        <div class="daftar-berjalan">
+            <!-- Baris 1: Judul BYONE TEKEN (Target akhir animasi agar loop mulus) -->
+            <div class="baris">
+                <span class="judul">BYONE TEKEN</span>
+            </div>
+
+            <!-- Baris 4: Harga BYONE PEPENG -->
+            <div class="baris">
+                <span class="bulat">11</span> <span class="harga-teks">10K</span>
+                <span>•</span>
+                <span class="bulat">22</span> <span class="harga-teks">20K</span>
+            </div>
+
+            <!-- Baris 3: Judul BYONE PEPENG -->
+            <div class="baris">
+                <span class="judul">BYONE PEPENG</span>
+            </div>
+
+            <!-- Baris 2: Harga BYONE TEKEN -->
+            <div class="baris">
+                <span class="bulat">11</span> <span class="harga-teks">7K</span>
+                <span>•</span>
+                <span class="bulat">22</span> <span class="harga-teks">15K</span>
+            </div>
+
+            <!-- Baris 1: Judul BYONE TEKEN (Posisi awal mulai) -->
+            <div class="baris">
+                <span class="judul">BYONE TEKEN</span>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
